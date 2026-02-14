@@ -1,0 +1,32 @@
+services:
+  ai-labspace:
+    build: .
+    container_name: grade5-ai-labspace
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+
+  # Additional services for specific tools
+  python-env:
+    image: python:3.9-slim
+    container_name: python-env
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: tail -f /dev/null
+
+  scratch-env:
+    image: node:16-alpine
+    container_name: scratch-env
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: tail -f /dev/null
+
+volumes:
+  ai-workspace:
